@@ -27,7 +27,7 @@ nav button{background:var(--card);border:1px solid var(--line);border-radius:99p
 h1{font-size:clamp(28px,7.4vw,42px);line-height:1.12;margin:8px 0 10px;padding-bottom:12px;border-bottom:4px solid var(--red)}.by{font-weight:700;color:var(--act);font-size:15px;margin-bottom:4px}
 .banner{position:relative;overflow:hidden;background:var(--dk);background-image:linear-gradient(90deg,#d81f1b,#e2392f);color:#fff;border-radius:12px;padding:12px 48px;text-align:center;box-shadow:var(--sh);margin-bottom:10px}
 .banner::before,.banner::after{content:"";position:absolute;inset:0 auto 0 0;width:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath d='M40 4 12 30l28 26M78 4 50 30l28 26M116 4 88 30l28 26' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='14' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}.banner::after{inset:0 0 0 auto;transform:scaleX(-1)}
-@media(max-width:480px){.zbar{padding:8px 11px;gap:6px}.zl{font-size:16px;gap:7px}.zi{font-size:11px;gap:4px}.zi svg{width:12px}#sc{font-size:13px}nav button{flex:1 1 auto;padding-inline:7px;font-size:13px}.banner::before,.banner::after{width:42px}}
+@media(max-width:480px){.zbar{padding:8px 11px;gap:6px}.zl{font-size:16px;gap:7px}.zbar{grid-template-columns:auto 1fr auto}.zi{font-size:11px;justify-content:center}.zi svg{display:none}#sc{font-size:13px}nav button{flex:1 1 auto;padding-inline:7px;font-size:13px}.banner::before,.banner::after{width:42px}}
 </style>
 <div class="w"><div class="zbar"><div class="zl"><i aria-hidden="true"><b style="background:#ef5b55"></b><b style="background:#f3c04f"></b><b style="background:#5fc76a"></b></i>znohub.</div><div class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>yanina_znohub_hist</div><div id="sc"></div></div></div>
 <nav><div class="w"><button id="bm">Мої помилки (0)</button><button id="bs">Шпаргалка-антипастка 💡</button></div></nav>
@@ -63,11 +63,18 @@ dialog header{background:var(--dk);color:#fff;display:flex;align-items:center;ju
 table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px;line-height:1.35;hyphens:auto}td,thead th{padding:9px 8px;vertical-align:top;text-align:left;overflow-wrap:break-word}thead th{background:var(--soft);font-size:14px}td+td,th+th{border-left:1px solid var(--line)}tbody th{text-align:left;background:var(--bar);color:var(--ink);padding:4px 10px;font-size:13px}
 @media(max-width:560px){table{font-size:13px}td,thead th{padding:8px 6px;font-size:13px}}
 </style>
+<style>
+#gate label{display:block;font-weight:700;margin-bottom:8px}#gate select{width:100%;min-height:50px;font:600 16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+#gate{margin:16px 0 48px}#sync{font-size:14px;color:var(--mut);margin-top:10px}#sync button{background:none;color:var(--act);font-weight:700;padding:4px 6px;text-decoration:underline}
+</style>
+<div class="w"><div id="sync" role="status"></div><section id="gate" class="box" hidden></section></div>
 <main class="w"><div id="tabs"></div><div id="app" aria-live="polite"></div></main>
 <dialog id="dlg" aria-labelledby="dh"><header><h2 id="dh">«Воєнний комунізм» vs неп vs 1930-ті 💡</h2><button id="dx">Закрити</button></header>
 <table><thead><tr><th>1919–1921<br>«Воєнний комунізм»</th><th>1921–1928<br>Неп + українізація</th><th>1928–1934<br>Індустріалізація + колективізація + Голодомор</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="box" style="margin:12px"><h3>Де найчастіше помиляються</h3><p>Продрозкладка — це «воєнний комунізм», продподаток — неп. Голод 1921–1923 рр. влада визнала й допустила іноземну допомогу, а Голодомор 1932–1933 рр. заперечувала.</p></div></dialog>
 <script>{
+// ===== ТАБЛИЦЯ: сюди вставити посилання веб-застосунку Apps Script (закінчується на /exec) =====
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwF3kO2h-HaetAbaeCFMOs3UnhtfSYSGnl5qJsjv_vTdNW5w9O0t2_zd9wmGTT9Y_ZILQ/exec';
 // Варіанти: перший у списку завжди правильний, порядок перемішується під час показу.
 // o: варіанти, m: слова-маркери, t: чому пастка, w: питання-двійник [текст, варіанти]
 const L1=[
@@ -102,7 +109,7 @@ const LV=[['Тести','Основи теми',L1],['Описи','Впізна�
 const TB=[['Село',['Продрозкладка: забирали всі «лишки»','Продподаток, вільний продаж лишків','Суцільна колективізація з 1929 р., розкуркулення']],['Промисловість і торгівля',['Націоналізація, заборона приватної торгівлі','Оренда, концесії, трести, приватна торгівля','П’ятирічки, група «А», Дніпрогес, ХТЗ']],['Праця і гроші',['Трудова повинність, зрівнялівка, картки','Грошова оплата, червонець','Трудодні, позики, картки']],['Голод',['Передумови голоду 1921 р.','1921–1923 рр.: посуха й вивезення хліба, допомога АРА','1932–1933 рр.: Голодомор — геноцид, влада заперечувала голод']],['Культура й нація',['Українська мова обмежено допущена','Коренізація з 1923 р.: Шумський, Скрипник, Хвильовий','Згортання українізації з 1933 р., репресії']],['Діячі',['В. Ленін, Х. Раковський','О. Шумський, М. Скрипник, Л. Каганович','С. Косіор, П. Постишев, Л. Каганович']],['Ключові дати',['1919 р., 1921 р.','1921, 1922, 1923, 1925 рр.','1928, 1929, 7.08.1932, 1934 рр.']]];
 
 const $=i=>document.getElementById(i),KEY='usrr-nmt-v1',AB='АБВГД';
-let S={lv:0,at:[0,0,0,0],ord:{},ans:{},mis:{}},view='lv',tw=null,note='';
+let ready=0;let S={lv:0,at:[0,0,0,0],ord:{},ans:{},mis:{}},view='lv',tw=null,note='';
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.at)S={...S,...d}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -138,7 +145,7 @@ const errs=()=>{const ids=Object.keys(S.mis);
 const draw=(foc)=>{save();const N=Object.keys(S.mis).length;$('bm').textContent=`Мої помилки (${N})`;$('bm').className=N?'has':'';
  $('sc').textContent=`★ ${LV.flatMap(l=>l[2]).reduce((x,q)=>x+(pts(q)||0),0)} / 37`;
  $('tabs').innerHTML=LV.map((l,i)=>`<button data-lv="${i}" aria-pressed="${view==='lv'&&S.lv===i}"><b>Рівень ${i+1}</b>${l[0]}</button>`).join('');
- $('app').innerHTML=view==='mis'?errs():level();if(foc)$(foc)?.focus()};
+ $('app').innerHTML=view==='mis'?errs():level();if(foc)$(foc)?.focus();if(ready)track()};
 const top=()=>{const y=$('tabs').getBoundingClientRect().top+scrollY-$('bm').closest('nav').offsetHeight-8;if(scrollY>y)scrollTo(0,y)};
 const go=v=>{view=v;tw=null;note='';draw();top()};
 const cur=()=>LV[S.lv][2][S.at[S.lv]];
@@ -159,5 +166,32 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
 $('bm').onclick=()=>go('mis');$('bs').onclick=()=>$('dlg').showModal();$('dx').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('tb').innerHTML=TB.map(r=>`<tr><th colspan="3">${r[0]}</th></tr><tr>${r[1].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-draw();
+
+// ===== Запис у таблицю =====
+let G={dev:'',group:'',groups:[],queue:[],started:0,sent:0},skip=0,busy=0,bad=0;const GK='usrr-nmt-sheet-v1';
+const gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');
+try{G={...G,...JSON.parse(localStorage.getItem(GK)||'{}')};G.dev=localStorage.getItem('znohub-dev')||G.dev||'dev-'+rnd();localStorage.setItem('znohub-dev',G.dev)}catch(e){G.dev=G.dev||'dev-'+rnd()}
+const ALL=LV.flatMap(l=>l[2]),full=()=>ALL.every(q=>pts(q)!=null),total=()=>ALL.reduce((x,q)=>x+(pts(q)||0),0);
+// Тренажер пройшли ще до під’єднання таблиці: старий результат не надсилаємо
+if(!G.group&&full())G.started=G.sent=1;
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const nm=g=>esc(g.split('|').pop().trim()||g);
+const status=()=>{const n=G.queue.length;$('sync').innerHTML=!SHEET_URL?'Таблицю не під’єднано: результати не записуються.':skip?'Гра без запису результату. <button data-g="change">Обрати групу</button>':!G.group?'':`Твоя група: ${nm(G.group)} <button data-g="change">Змінити</button><br>${n?(bad?'Немає зв’язку. Результат надішлеться, коли з’явиться інтернет.':'Записуємо…'):G.sent?'Результат записано ✅':'Результат запишеться, коли відповіси на всі завдання.'}`};
+const push=async()=>{if(busy||!SHEET_URL||!G.queue.length)return status();busy=1;status();
+ while(G.queue.length){const{at,...m}=G.queue[0];try{const r=await(await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...m,ago:Date.now()-at})})).json();
+  if(!r.ok&&r.error==='group'){G.queue=[];G.group='';G.started=G.sent=0;gsave();busy=0;return gate('Цієї групи вже немає у списку. Обери ще раз.')}
+  if(!r.ok)throw 0;bad=0;G.queue.shift();gsave()}catch(e){bad=1;break}}busy=0;status()};
+const log=(type,x)=>{G.queue.push({id:rnd()+rnd(),type,group:G.group,device:G.dev,at:Date.now(),...x});gsave();push()};
+const track=()=>{if(!SHEET_URL||!G.group||skip)return;if(full()){if(!G.sent){G.sent=1;G.started=1;log('finish',{score:total()})}}else{G.sent=0;if(!G.started){G.started=1;log('start')}else{gsave();status()}}};
+const lock=on=>{document.querySelector('main').hidden=on;$('gate').hidden=!on};
+const form=msg=>{$('gate').innerHTML=G.groups.length?`${msg?`<p class="say" style="margin:0 0 12px">${msg}</p>`:''}<label for="grp">Твоя група</label><select id="grp"><option value="">Обери свою групу</option>${G.groups.map((g,i)=>`<option value="${i}">${nm(g)}</option>`).join('')}</select><p class="mut" style="margin-top:10px">Код групи є наприкінці назви твого чату в Telegram. Ім’я вводити не потрібно.</p><div class="row"><button class="go" data-g="ok" disabled>Почати</button></div>`
+ :bad?'<p>Не вдалося завантажити список груп. Перевір інтернет і спробуй ще раз.</p><div class="row"><button class="go" data-g="load">Спробувати ще раз</button><button class="alt" data-g="skip">Грати без запису</button></div>':'<p>Завантажуємо список груп…</p>'};
+const gate=async msg=>{lock(1);status();bad=0;form(msg);try{const r=await(await fetch(SHEET_URL)).json();if(!r.ok||!r.groups.length)throw 0;const ch=JSON.stringify(r.groups)!==JSON.stringify(G.groups);G.groups=r.groups;gsave();if(ch&&!$('gate').hidden)form(msg)}catch(e){bad=1;if(!G.groups.length)form(msg)}};
+$('gate').addEventListener('change',()=>{$('gate').querySelector('[data-g=ok]').disabled=$('grp').value===''});
+for(const i of['gate','sync'])$(i).addEventListener('click',e=>{const a=e.target.closest('[data-g]')?.dataset.g;if(!a)return;
+ if(a==='change'){skip=0;return gate()}if(a==='load')return gate();if(a==='skip'){skip=1;lock(0);return status()}
+ const g=G.groups[+$('grp').value];if(!g)return;if(g!==G.group&&G.group&&!full())G.started=0;G.group=g;gsave();lock(0);track();status()});
+addEventListener('online',push);
+draw();ready=1;status();if(SHEET_URL){if(G.group){track();push()}else gate()}
 }</script></body></html>
